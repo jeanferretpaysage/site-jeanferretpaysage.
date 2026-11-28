@@ -99,6 +99,6 @@ elseif ($valide && $_SERVER['REQUEST_METHOD'] === 'POST') {
   <?php endif; ?>
 <?php endif; ?>
 </div></section></main>
-<script src="/js/consentement.js?v=2" defer></script>
+<script src="/js/consentement.js?v=3" defer></script>
 </body>
 </html>
