@@ -2,7 +2,7 @@
    Tant que GA_ID et ADS_ID sont vides, aucun cookie n'est déposé et aucun bandeau ne s'affiche.
    Pour activer : renseigner l'identifiant Google Analytics (G-XXXX) et/ou Google Ads (AW-XXXX). */
 (function () {
-  var GA_ID = '';   // ex. 'G-ABC123XYZ'
+  var GA_ID = 'G-TYMT2H2V6Y';
   var ADS_ID = '';  // ex. 'AW-123456789'
   var CLE = 'jf-cookies', DUREE = 182 * 24 * 3600 * 1000; // choix gardé 6 mois
 
