@@ -2,7 +2,7 @@
    Tant que GA_ID et ADS_ID sont vides, aucun cookie n'est déposé et aucun bandeau ne s'affiche.
    Pour activer : renseigner l'identifiant Google Analytics (G-XXXX) et/ou Google Ads (AW-XXXX). */
 (function () {
-  var GA_ID = '';   // ex. 'G-ABC123XYZ'
+  var GA_ID = 'G-TYMT2H2V6Y';
   var ADS_ID = '';  // ex. 'AW-123456789'
   var CLE = 'jf-cookies', DUREE = 182 * 24 * 3600 * 1000; // choix gardé 6 mois
 
@@ -38,6 +38,20 @@
     if (actif) bandeau(); else alert('Aucun cookie de mesure n’est utilisé sur ce site pour le moment.');
   });
   if (!actif) return;
+
+  /* Événements clés (envoyés seulement si le visiteur a accepté) :
+     clic_telephone, envoi_photos, demande_devis (page merci = demande vraiment partie). */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a) gtag('event', 'clic_telephone', { emplacement: a.closest('.mbar') ? 'barre_mobile' : (a.closest('header') ? 'entete' : (a.closest('footer') ? 'pied' : 'contenu')), page: location.pathname, transport_type: 'beacon' });
+  });
+  document.addEventListener('submit', function (e) {
+    if (e.defaultPrevented) return;
+    var n = 0; e.target.querySelectorAll('input[type=file]').forEach(function (f) { n += f.files ? f.files.length : 0; });
+    if (n) gtag('event', 'envoi_photos', { nb_photos: n, page: location.pathname, transport_type: 'beacon' });
+  });
+
   var choix = lire();
   if (choix === 'oui') activer(); else if (choix === null) document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', bandeau) : bandeau();
+  if (location.pathname === '/merci.html') gtag('event', 'demande_devis', { devis_auto: /devis=1/.test(location.search) ? 'oui' : 'non' });
 })();
