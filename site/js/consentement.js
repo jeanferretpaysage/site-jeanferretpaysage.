@@ -50,8 +50,8 @@
     var n = 0; e.target.querySelectorAll('input[type=file]').forEach(function (f) { n += f.files ? f.files.length : 0; });
     if (n) gtag('event', 'envoi_photos', { nb_photos: n, page: location.pathname, transport_type: 'beacon' });
   });
-  if (location.pathname === '/merci.html') gtag('event', 'demande_devis', { devis_auto: /devis=1/.test(location.search) ? 'oui' : 'non' });
 
   var choix = lire();
   if (choix === 'oui') activer(); else if (choix === null) document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', bandeau) : bandeau();
+  if (location.pathname === '/merci.html') gtag('event', 'demande_devis', { devis_auto: /devis=1/.test(location.search) ? 'oui' : 'non' });
 })();
