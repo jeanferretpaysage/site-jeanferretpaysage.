@@ -38,6 +38,20 @@
     if (actif) bandeau(); else alert('Aucun cookie de mesure n’est utilisé sur ce site pour le moment.');
   });
   if (!actif) return;
+
+  /* Événements clés (envoyés seulement si le visiteur a accepté) :
+     clic_telephone, envoi_photos, demande_devis (page merci = demande vraiment partie). */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a) gtag('event', 'clic_telephone', { emplacement: a.closest('.mbar') ? 'barre_mobile' : (a.closest('header') ? 'entete' : (a.closest('footer') ? 'pied' : 'contenu')), page: location.pathname, transport_type: 'beacon' });
+  });
+  document.addEventListener('submit', function (e) {
+    if (e.defaultPrevented) return;
+    var n = 0; e.target.querySelectorAll('input[type=file]').forEach(function (f) { n += f.files ? f.files.length : 0; });
+    if (n) gtag('event', 'envoi_photos', { nb_photos: n, page: location.pathname, transport_type: 'beacon' });
+  });
+  if (location.pathname === '/merci.html') gtag('event', 'demande_devis', { devis_auto: /devis=1/.test(location.search) ? 'oui' : 'non' });
+
   var choix = lire();
   if (choix === 'oui') activer(); else if (choix === null) document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', bandeau) : bandeau();
 })();
