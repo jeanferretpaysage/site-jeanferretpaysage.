@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demande envoyée | Jean Ferret Paysage</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="css/style.css?v=20261118a">
+<link rel="stylesheet" href="css/style.css?v=20261206a">
 <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -20,8 +20,19 @@
     <h1 style="font-size:2rem">Merci, votre demande est bien partie</h1>
     <p>Si votre chantier se chiffre en ligne, votre devis détaillé vient de vous être envoyé par e-mail en PDF (pensez à regarder dans les courriers indésirables). Vous pouvez l'accepter en un clic. Sinon, Jean Ferret regarde votre demande et vous rappelle pour une visite gratuite. Pour une urgence, appelez directement le <a href="tel:+33610641947">06 10 64 19 47</a>.</p>
   </div>
+  <div class="estimate" id="q-est" hidden>
+    <span class="estimate-l">Votre estimation</span>
+    <strong id="q-est-v"></strong>
+    <small id="q-est-n"></small>
+  </div>
+  <p>Jean Ferret vous répond sous 48 h.</p>
   <a class="btn btn-m" href="/">Retour à l'accueil</a>
 </div></section></main>
+<script>
+(function(){try{var d=JSON.parse(sessionStorage.getItem('jfp_estimation')||'null');if(!d)return;
+document.getElementById('q-est-v').textContent=d.v;document.getElementById('q-est-n').textContent=d.n;
+document.getElementById('q-est').hidden=false;sessionStorage.removeItem('jfp_estimation');}catch(_){}})();
+</script>
 <script src="/js/consentement.js?v=3" defer></script>
 </body>
 </html>

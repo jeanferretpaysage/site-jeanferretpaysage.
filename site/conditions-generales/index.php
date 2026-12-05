@@ -7,7 +7,7 @@
 <meta name="description" content="Conditions générales de vente de Jean Ferret Paysage : devis, prix, exécution des travaux, paiement, droit de rétractation, assurance et médiation.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://jeanferretpaysage.fr/conditions-generales/">
-<link rel="stylesheet" href="/css/style.css?v=20261118a">
+<link rel="stylesheet" href="/css/style.css?v=20261206a">
 <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -64,7 +64,7 @@
   </div>
 </div></footer>
 
-<nav class="mbar" aria-label="Contact rapide"><a href="tel:+33610641947">Appeler</a><a href="/tarifs-devis/">Devis photo</a></nav>
+<nav class="mbar" aria-label="Contact rapide"><a href="tel:+33610641947">Appeler</a><a href="/tarifs-devis/">Mon devis</a></nav>
 
 <script>
 (function(){var t=document.querySelector('.menu-toggle'),m=document.getElementById('menu');

@@ -226,3 +226,6 @@ form.devis .rgpd{font-weight:400;color:var(--muted);font-size:.8rem}
 .prose .illus figcaption{font-size:.78rem;color:var(--muted);margin-top:6px}
 .prose .illus figcaption a{color:inherit}
 .prose .illus + h2{margin-top:0}
+.garanties{list-style:none;margin:4px 0 0;padding:10px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px;font-size:.85rem;color:var(--main)}
+.garanties li{position:relative;padding-left:22px}
+.garanties li::before{content:"";position:absolute;left:2px;top:.35em;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}

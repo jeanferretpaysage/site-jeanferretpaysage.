@@ -118,7 +118,7 @@ ajoute("souche", "saint-etienne-de-montluc",
     <p>Pour semer une pelouse, le rognage suffit : la rogneuse broie la souche à 20 ou 30 cm sous le sol. Pour construire, poser une dalle ou replanter au même endroit, on extrait la souche et les grosses racines. Sur un terrain mouillé, on attend que le sol porte la machine.</p>
 
     <h2>Exemple de chantier type à Saint-Étienne-de-Montluc</h2>
-    <p>Huit souches de frênes de 30 à 50 cm le long d'une ancienne haie en bordure de jardin : rognage de toutes les souches dans la même journée, rebouchage avec les copeaux et de la terre, surplus de copeaux emporté.</p>
+    <p>Huit souches de frênes de 30 à 50 cm le long d'une ancienne haie en bordure de jardin : rognage de toutes les souches, rebouchage avec les copeaux et de la terre, surplus de copeaux emporté.</p>
     {NOTE_EX}
     {CTA.format("Des souches à faire disparaître ?")}
 
