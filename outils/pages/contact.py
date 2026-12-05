@@ -12,7 +12,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.abspath(os.path.join(ICI, "..", ".."))
 SITE = os.path.join(RACINE, "site")
 BASE = "https://jeanferretpaysage.fr"
-CSS_V = "20261118a"
+CSS_V = "20261206a"
 
 modele = open(os.path.join(SITE, "faq", "index.html"), encoding="utf-8").read()
 HAUT = re.search(r'<div class="topbar">.*?</header>\n', modele, re.S).group(0)
@@ -172,7 +172,7 @@ def main():
 </div></section>
 
 <div class="band"><div class="in">
-  <div><h2>Une photo suffit pour commencer</h2><p>Réponse rapide, devis gratuit.</p></div>
+  <div><h2>Une photo suffit pour commencer</h2><p>Réponse sous 48 h, devis gratuit.</p></div>
   <a class="btn btn-a" href="/tarifs-devis/">Mon devis en 1 minute</a>
 </div></div>
 {BAS}"""

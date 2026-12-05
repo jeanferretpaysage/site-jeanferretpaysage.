@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://jeanferretpaysage.fr/img/elagage-platanes-elagueurs-grimpeurs.webp">
 <meta property="og:locale" content="fr_FR">
 <link rel="preload" href="/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/style.css?v=20261118a">
+<link rel="stylesheet" href="/css/style.css?v=20261206a">
 <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -152,12 +152,7 @@
       </fieldset>
 
       <fieldset data-step="3">
-        <div class="estimate" id="q-est" hidden>
-          <span class="estimate-l">Votre estimation</span>
-          <strong id="q-est-v"></strong>
-          <small id="q-est-n"></small>
-        </div>
-        <p class="legend">Où vous envoyer votre devis ?</p>
+        <p class="legend">Où vous envoyer votre estimation ?</p>
         <label class="f">Prénom et nom<input type="text" name="nom" autocomplete="name" required></label>
         <label class="f">Téléphone<input type="tel" name="telephone" autocomplete="tel" inputmode="tel" required></label>
         <label class="f">E-mail, pour recevoir votre devis<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
@@ -172,7 +167,7 @@
         <button class="back" type="button" id="quiz-back" hidden>Retour</button>
         <button class="btn btn-a" type="submit" id="quiz-next">Continuer</button>
       </div>
-      <p class="reassure">Gratuit et sans engagement. Votre devis détaillé arrive par e-mail en PDF, à accepter en un clic. Vos coordonnées ne servent qu’à ce devis (<a href="/confidentialite/">confidentialité</a>).</p>
+      <p class="reassure">Gratuit et sans engagement. Votre estimation et votre devis détaillé arrivent par e-mail en PDF. Réponse sous 48 h. Vos coordonnées ne servent qu’à ce devis (<a href="/confidentialite/">confidentialité</a>).</p>
     </form>
   </div>
 </section>
@@ -242,6 +237,7 @@
       <h2>Une question avant de demander ?</h2>
       <p>Du lundi au samedi, de 9h à 19h.</p>
       <a class="btn btn-m" href="tel:+33610641947">06 10 64 19 47</a>
+      <ul class="garanties"><li>Réponse sous 48 h</li><li>Assuré RC pro chez Stello</li><li>Devis gratuit, prix net</li></ul>
     </div>
     <div class="box">
       <h2>Nos services</h2>
@@ -269,7 +265,7 @@
   </div>
 </div></footer>
 
-<nav class="mbar" aria-label="Contact rapide"><a href="tel:+33610641947">Appeler</a><a href="#estimer">Devis photo</a></nav>
+<nav class="mbar" aria-label="Contact rapide"><a href="tel:+33610641947">Appeler</a><a href="#estimer">Mon devis</a></nav>
 
 <script>
 (function(){
@@ -303,6 +299,7 @@
       g.hidden=!on;g.querySelectorAll('input,select,textarea').forEach(function(x){x.disabled=!on});
     });
   }
+  var est=null;
   function estimer(){
     var c=choix(),garde=val('dechets')==='Le client garde les déchets',k=garde?P.sansDechets:1,r=null,note='';
     if(c==='Élagage'){var e=P.elagage[val('hauteur_arbre')];if(e){r=[e[0]*k,e[1]*k];if(f.querySelector('[name=pres_maison]').checked){r[0]=(r[0]+r[1])/2;note='Près d’une maison : plutôt le haut de la fourchette. ';}}}
@@ -311,17 +308,15 @@
     else if(c==='Souche'){var C=+val('souche_circ'),N=+val('souche_nb')||1,rc=P.racines[val('souche_racines')];if(C&&rc){var b=P.souche.filter(function(s){return C<s[0]})[0];r=[Math.min(b[1]*rc,2600)*N*k,Math.min(b[2]*rc,2600)*N*k];note='Hors location de la rogneuse si elle est nécessaire. ';}}
     else if(c==='Tonte'){var S=+val('surface');if(S){var q=Math.max(S*P.tonteParM2*k,P.minimum);r=[q*0.9,q*1.1];note='Par passage : tonte, bordures, ramassage. ';}}
     else if(c==='Clôture'){var ml=+val('cloture_ml');if(ml){r=[ml*P.clotureParMetre,null];note='Pose seule, matériel en plus. ';}}
-    var box=document.getElementById('q-est'),v=document.getElementById('q-est-v'),nn=document.getElementById('q-est-n'),h=document.getElementById('q-estimation');
-    box.hidden=false;
-    if(!r){v.textContent='Prix sur devis';nn.textContent='Ce chantier se chiffre après visite. Laissez vos coordonnées, on vous rappelle.';h.value='Sur devis';return}
-    v.textContent=r[1]?('entre '+eur(r[0])+' et '+eur(r[1])):('à partir de '+eur(r[0]));
-    nn.textContent=note+'Votre devis détaillé, avec un prix unique, arrive par e-mail. Prix net (TVA non applicable), confirmé lors d’une visite gratuite.';
-    h.value=v.textContent;
+    var h=document.getElementById('q-estimation');
+    if(!r){h.value='Sur devis';est={v:'Prix sur devis',n:'Ce chantier se chiffre après une visite gratuite. Jean Ferret vous rappelle sous 48 h.'};return}
+    h.value=r[1]?('entre '+eur(r[0])+' et '+eur(r[1])):('à partir de '+eur(r[0]));
+    est={v:h.value,n:note+'Votre devis détaillé, avec un prix unique, arrive par e-mail. Prix net (TVA non applicable), confirmé lors d’une visite gratuite.'};
   }
   function show(k){
     steps.forEach(function(s,j){s.classList.toggle('on',j===k)});
     n.textContent='Étape '+(k+1)+' sur 3';bar.style.width=((k+1)/3*100)+'%';
-    back.hidden=k===0;next.textContent=k===0?'Continuer':k===1?'Voir mon estimation':'Recevoir mon devis par e-mail';
+    back.hidden=k===0;next.textContent=k<2?'Continuer':'Recevoir mon estimation';
     if(k===2)estimer();
   }
   function valid(k){
@@ -332,6 +327,7 @@
   f.addEventListener('submit',function(e){
     if(i<2){e.preventDefault();if(valid(i)){i++;if(i===1)grps();show(i);}return}
     if(!valid(2)){e.preventDefault();return}
+    estimer();try{sessionStorage.setItem('jfp_estimation',JSON.stringify(est))}catch(_){}
     if(typeof gtag==='function')gtag('event','generate_lead',{form:'simulateur'});
   });
   steps[0].addEventListener('change',function(){if(valid(0)){grps();i=1;show(1);}});

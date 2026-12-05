@@ -1,6 +1,7 @@
 """Menu principal et pied de page identiques sur toutes les pages du site.
 Usage : python3 outils/seo/gabarit.py   (depuis la racine du dépôt)
-Modifier MENU ou PIED ci-dessous, puis relancer : toutes les pages sont mises à jour.
+Modifier MENU, PIED ou GARANTIES ci-dessous, puis relancer : toutes les pages sont mises à jour.
+Gère aussi la liste de garanties sous les boutons de l'encart de droite et le libellé de la barre mobile.
 Le lien de la page en cours garde aria-current="page"."""
 import glob, re
 
@@ -74,6 +75,19 @@ PIED = f"""<footer class="site-footer"><div class="in">
 </div></footer>"""
 
 
+GARANTIES = ["Réponse sous 48 h", "Assuré RC pro chez Stello", "Devis gratuit, prix net"]
+GAR_HTML = '      <ul class="garanties">' + "".join(f"<li>{g}</li>" for g in GARANTIES) + "</ul>\n"
+
+
+def encart(s):
+    """Ajoute la liste de garanties dans le premier encart de droite (une seule fois)."""
+    s = re.sub(r' *<ul class="garanties">.*?</ul>\n', "", s)
+    m = re.search(r'(<aside class="side">\s*<div class="box">.*?)(    </div>)', s, re.S)
+    if m:
+        s = s[:m.start()] + m.group(1) + GAR_HTML + m.group(2) + s[m.end():]
+    return s
+
+
 def appliquer(f):
     s = open(f, encoding="utf-8").read()
     if 'class="site-footer"' not in s:
@@ -85,6 +99,8 @@ def appliquer(f):
         courant = c.group(1) if c else None
         s = s.replace(m.group(0), menu(courant), 1)
     s = re.sub(r'<footer class="site-footer">.*?</footer>', lambda _: PIED, s, count=1, flags=re.S)
+    s = encart(s)
+    s = re.sub(r'(<nav class="mbar"[^>]*><a href="tel:[^"]+">Appeler</a><a href="[^"]+">)Devis photo(</a>)', r"\1Mon devis\2", s)
     old = open(f, encoding="utf-8").read()
     if s != old:
         open(f, "w", encoding="utf-8").write(s)
