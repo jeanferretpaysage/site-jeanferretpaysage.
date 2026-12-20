@@ -59,7 +59,7 @@ elseif ($valide && $_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
 <header class="site-header"><div class="in">
-  <a class="logo" href="/"><img src="/img/logo.svg" width="52" height="52" alt=""><span><b>Jean Ferret</b><small>Paysage · Élagage</small></span></a>
+  <a class="logo" href="/"><img src="/img/logo.svg" width="52" height="52" alt="Logo Jean Ferret Paysage"><span><b>Jean Ferret</b><small>Paysage · Élagage</small></span></a>
 </div></header>
 <main><section><div class="in" style="max-width:760px">
 <?php if (!$valide): ?>

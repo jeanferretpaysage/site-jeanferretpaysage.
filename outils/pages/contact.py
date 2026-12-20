@@ -24,6 +24,8 @@ DESC = ("Joindre Jean Ferret, élagueur à Saint-Étienne-de-Montluc : 06 10 64 
         "du lundi au samedi 9h-19h. Devis gratuit sur photo, Nantes et 30 km autour.")
 URL = BASE + "/contact/"
 
+VILLES = ["Nantes", "Saint-Herblain", "Rezé", "Saint-Sébastien-sur-Loire", "Orvault", "Vertou", "Couëron", "Carquefou", "La Chapelle-sur-Erdre", "Bouguenais", "Saint-Étienne-de-Montluc", "Savenay", "Sautron", "Treillières", "Sucé-sur-Erdre", "Basse-Goulaine", "Les Sorinières", "Pont-Saint-Martin", "Saint-Julien-de-Concelles", "Vigneux-de-Bretagne"]
+
 ENTREPRISE = {
     "@type": "LocalBusiness",
     "@id": BASE + "/#entreprise",
@@ -44,7 +46,9 @@ ENTREPRISE = {
         "opens": "09:00", "closes": "19:00"}],
     "areaServed": [{"@type": "GeoCircle",
                     "geoMidpoint": {"@type": "GeoCoordinates", "latitude": 47.218, "longitude": -1.553},
-                    "geoRadius": "30000"}],
+                    "geoRadius": "30000"}] + [{"@type": "City", "name": v} for v in VILLES],
+    "foundingDate": "1986-01-01",
+    "knowsAbout": ["Élagage", "Abattage d'arbres", "Taille de haies", "Dessouchage", "Tonte", "Création de pelouse", "Terrassement", "Clôtures et claustras"],
     "contactPoint": {"@type": "ContactPoint", "telephone": "+33610641947", "contactType": "customer service",
                      "areaServed": "FR", "availableLanguage": "French"},
 }

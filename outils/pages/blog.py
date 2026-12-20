@@ -101,7 +101,7 @@ PAGES.append(dict(
 # ---------------------------------------------------------------- 2. prix élagage
 PAGES.append(dict(
     path="/conseils-jardin/prix-elagage-nantes/",
-    title="Prix d'un élagage à Nantes en 2026 | Jean Ferret",
+    title="Prix d'un élagage à Nantes selon la hauteur | Jean Ferret",
     desc="Combien coûte un élagage à Nantes ? Fourchettes selon la hauteur de l'arbre, ce qui fait monter le prix, l'évacuation des branches et comment payer moins.",
     h1="Prix d'un élagage à Nantes",
     intro="Le prix d'un élagage dépend surtout de trois choses : la hauteur de l'arbre, l'accès et ce qu'on fait des branches. Voici nos fourchettes, évacuation comprise.",
@@ -153,6 +153,10 @@ PAGES.append(dict(
          "Oui, nos prix comprennent le ramassage et l'évacuation des déchets verts. Si vous gardez le bois, le prix baisse."),
         ("Le devis est-il payant ?",
          "Non. Envoyez une photo de l'arbre, on vous donne une estimation, puis un prix ferme après visite si besoin."),
+        ("Combien coûte l'élagage d'un petit arbre ?",
+         "Pour un arbre de moins de 5 m, comptez de 200 à 650 €, évacuation comprise. Le bas de la fourchette correspond à un arbre facile d'accès, le haut à un arbre au-dessus d'une maison ou sans accès."),
+        ("Le prix change-t-il selon la commune autour de Nantes ?",
+         "Non, nos fourchettes sont les mêmes partout dans notre zone, de Savenay à Saint-Julien-de-Concelles et de Sucé-sur-Erdre à Pont-Saint-Martin. Ce qui change le prix, c'est l'arbre et l'accès, pas l'adresse."),
     ],
     side=[("Élagage à Nantes", "/elagage-nantes/"), ("Tous les tarifs", "/tarifs-devis/")] + [SIDE_BLOG[0]] + SIDE_BLOG[2:],
     band="Un arbre à élaguer ?",
