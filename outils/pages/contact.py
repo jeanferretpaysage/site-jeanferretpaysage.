@@ -32,7 +32,7 @@ ENTREPRISE = {
     "name": "Jean Ferret Paysage",
     "url": BASE + "/",
     "logo": BASE + "/img/logo-512.png",
-    "image": BASE + "/img/elagage-platanes-elagueurs-grimpeurs.webp",
+    "image": BASE + "/img/elagage-nacelle-saint-etienne-de-montluc.webp",
     "telephone": "+33610641947",
     "address": {"@type": "PostalAddress", "streetAddress": "4 le Gendre Moreau", "postalCode": "44360",
                 "addressLocality": "Saint-Étienne-de-Montluc", "addressCountry": "FR"},
