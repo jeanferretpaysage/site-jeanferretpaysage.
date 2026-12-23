@@ -16,7 +16,10 @@ ARTICLES = [
      "Petit arbre, grand arbre, arbre collé à la maison : nos prix, ce qui les fait varier, la souche et le bois."),
     ("/conseils-jardin/prix-taille-haie-metre/", "Prix d'une taille de haie au mètre",
      "Combien coûte le mètre de haie selon la hauteur et les faces à tailler, ramassage compris."),
+    ("/conseils-jardin/abattage-par-demontage/", "Abattage par démontage : abattre un arbre près d'une maison",
+     "Quand un arbre ne peut pas tomber entier : comment on le démonte morceau par morceau, à la nacelle ou en grimpe. Avec un chantier à Saint-Étienne-de-Montluc."),
 ]
+DATE3 = "2026-12-23"
 DATE2 = "2026-11-16"
 
 SIDE_BLOG = [(t, u) for u, t, _ in ARTICLES]
@@ -303,7 +306,7 @@ PAGES.append(dict(
 
     <h2>Abattage direct ou démontage : la vraie différence de prix</h2>
     <p>Quand il y a de la place, l'arbre est abattu d'un bloc : on taille une entaille du côté où il doit tomber, puis un trait d'abattage de l'autre côté, et l'arbre se couche dans l'axe prévu. C'est le cas le moins cher.</p>
-    <p>Quand l'arbre est près d'une maison, d'une clôture, d'une route ou d'une ligne, il ne peut pas tomber entier. On le démonte du haut vers le bas : chaque morceau est coupé puis descendu à la corde, sans rien lâcher sur le toit ou la pelouse. Ce travail demande plus de temps et plus de monde, et c'est ce qui explique les prix du haut du tableau.</p>
+    <p>Quand l'arbre est près d'une maison, d'une clôture, d'une route ou d'une ligne, il ne peut pas tomber entier. On le démonte du haut vers le bas : chaque morceau est coupé puis descendu à la corde, sans rien lâcher sur le toit ou la pelouse. Ce travail demande plus de temps et plus de monde, et c'est ce qui explique les prix du haut du tableau. Tout est expliqué dans notre article sur l'<a href="/conseils-jardin/abattage-par-demontage/">abattage par démontage</a>.</p>
 
     <h2>Ce qui fait monter le prix</h2>
     <ul>
@@ -386,4 +389,63 @@ PAGES.append(dict(
     side=[("Taille de haies près de Nantes", "/taille-haie-nantes/"), ("Clôtures et claustras", "/cloture-claustra-nantes/"),
           ("Tous les tarifs", "/tarifs-devis/")] + [SIDE_BLOG[0], SIDE_BLOG[2]],
     band="Une haie à tailler ?",
+))
+
+# ---------------------------------------------------------------- 7. abattage par démontage
+PAGES.append(dict(
+    path="/conseils-jardin/abattage-par-demontage/",
+    title="Abattage par démontage près d'une maison | Jean Ferret",
+    desc="Arbre trop près de la maison pour tomber entier ? On le démonte morceau par morceau, nacelle ou grimpe. Méthode, prix, exemple près de Nantes.",
+    h1="Abattage par démontage : abattre un arbre près d'une maison",
+    intro="Quand un arbre n'a pas la place de tomber, on ne le couche pas d'un bloc : on le démonte du haut vers le bas, morceau par morceau. C'est ce qu'on a fait sur ces bouleaux à Saint-Étienne-de-Montluc.",
+    crumbs=[BLOG, ("Abattage par démontage", "/conseils-jardin/abattage-par-demontage/")],
+    article=DATE3,
+    img=("img/elagage-nacelle-saint-etienne-de-montluc.webp",
+         "Abattage par démontage de bouleaux à la nacelle par Jean Ferret Paysage, à Saint-Étienne-de-Montluc"),
+    body="""
+    <p class="note">Photo : un de nos chantiers à Saint-Étienne-de-Montluc. Les bouleaux sont démontés à la nacelle, tronçon par tronçon, à quelques mètres des maisons et des clôtures.</p>
+
+    <h2>Quand faut-il démonter un arbre ?</h2>
+    <p>Pour abattre un arbre d'un seul coup, il faut une place libre au moins aussi longue que l'arbre est haut, du côté où il va tomber. Dans un jardin de lotissement ou de bourg, c'est rarement le cas. On démonte quand l'arbre est près :</p>
+    <ul>
+      <li>d'une maison, d'une véranda ou d'un abri ;</li>
+      <li>d'une clôture, d'un mur ou du jardin du voisin ;</li>
+      <li>d'une route, d'un trottoir ou d'une ligne électrique ou téléphonique ;</li>
+      <li>d'autres arbres qu'on veut garder.</li>
+    </ul>
+    <p>On démonte aussi les arbres morts ou creux, même quand il y a de la place : leur chute est moins prévisible.</p>
+
+    <h2>Comment se passe un démontage</h2>
+    <ol>
+      <li><strong>On commence par les branches.</strong> Elles sont coupées une par une, du haut vers le bas, et descendues ou lâchées dans une zone dégagée.</li>
+      <li><strong>Puis le tronc, par tronçons.</strong> On le recoupe en morceaux courts depuis le haut. Près d'un toit, chaque morceau est retenu à la corde et descendu doucement : c'est ce qu'on appelle le démontage en rétention.</li>
+      <li><strong>On finit au ras du sol.</strong> Il ne reste que la souche, qu'on peut <a href="/dessouchage-nantes/">enlever ensuite</a> si vous voulez replanter ou récupérer la place.</li>
+      <li><strong>On range.</strong> Branches broyées ou évacuées, bois coupé en bûches si vous le gardez, terrain nettoyé.</li>
+    </ol>
+
+    <h2>Nacelle ou grimpe ?</h2>
+    <p>Quand le camion nacelle peut s'approcher, comme sur les bouleaux de la photo, on travaille depuis le panier : c'est plus rapide et plus sûr, et le chantier coûte souvent moins cher. Quand l'arbre est au fond d'un jardin sans accès, l'élagueur monte dans l'arbre, encordé, et fait le même travail depuis le tronc. On vous dit quelle méthode on prévoit lors de la visite, qui est gratuite.</p>
+    <div class="inline-cta"><p>Un arbre trop près de la maison ? Envoyez une photo avec ce qu'il y a autour.</p><a class="btn btn-a" href="/tarifs-devis/">Estimer mon prix</a></div>
+
+    <h2>Combien coûte un abattage par démontage ?</h2>
+    <p>Plus qu'un abattage direct, parce qu'il y a beaucoup plus de coupes et de manutention. Chez nous, un abattage commence à 260 € pour un petit arbre, et un grand arbre démonté morceau par morceau près d'une maison peut aller jusqu'à 4 550 €, évacuation comprise. Si vous gardez le bois, le prix baisse.</p>
+    <p class="note">Forfait selon le chantier, TVA non applicable (art. 293 B du CGI). Le détail est sur la page <a href="/conseils-jardin/prix-abattage-arbre/">prix d'un abattage</a>.</p>
+
+    <h2>Avant le chantier</h2>
+    <p>Dans la plupart des jardins, il n'y a pas d'autorisation à demander. Il faut une démarche en mairie si l'arbre est protégé par le plan local d'urbanisme, et une déclaration avant travaux près d'une ligne électrique : on vous le signale lors de la visite. Si des branches passent chez le voisin, prévenez-le : il faudra peut-être passer par son jardin.</p>
+    <p>Pour en savoir plus sur nos méthodes, voir la page <a href="/abattage-arbre-nantes/">abattage d'arbre</a> et celle de l'<a href="/abattage-arbre-nantes/abattage-arbre-saint-etienne-de-montluc/">abattage à Saint-Étienne-de-Montluc</a>.</p>
+""",
+    faq=[
+        ("Quelle différence entre abattage et démontage ?",
+         "L'abattage direct couche l'arbre entier d'un coup. Le démontage le découpe du haut vers le bas, morceau par morceau, quand il n'a pas la place de tomber."),
+        ("Le démontage abîme-t-il la pelouse ou le toit ?",
+         "Non, c'est justement fait pour ça : près d'un toit, chaque morceau est retenu à la corde et descendu doucement."),
+        ("Faut-il une nacelle pour démonter un arbre ?",
+         "Pas toujours. La nacelle va plus vite quand elle peut s'approcher. Sinon, l'élagueur grimpe dans l'arbre, encordé."),
+        ("La souche est-elle enlevée ?",
+         "Elle est coupée au ras du sol. Son enlèvement est un travail à part, à partir de 260 € pour une petite souche."),
+    ],
+    side=[("Abattage d'arbre", "/abattage-arbre-nantes/"), ("Prix d'un abattage", "/conseils-jardin/prix-abattage-arbre/"),
+          ("Enlèvement de souches", "/dessouchage-nantes/"), ("Arbre tombé après tempête", "/arbre-tombe-tempete-nantes/")],
+    band="Un arbre à démonter près de la maison ?",
 ))
