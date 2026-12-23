@@ -358,6 +358,7 @@ ajoute("abattage", "saint-etienne-de-montluc",
     "Abattage d'arbres à Saint-Étienne-de-Montluc",
     "Sur la commune, on abat surtout des frênes atteints par la maladie, des peupliers fragiles près des marais et des arbres trop proches des maisons.",
     f"""
+    <figure class="illus"><img src="/img/elagage-nacelle-saint-etienne-de-montluc.webp" alt="Abattage par démontage de bouleaux à la nacelle par Jean Ferret Paysage, à Saint-Étienne-de-Montluc" width="800" height="600" fetchpriority="high" ><figcaption>Chantier de l'entreprise à Saint-Étienne-de-Montluc : abattage de bouleaux par démontage, à la nacelle.</figcaption></figure>
     <h2>Les arbres qu'on abat le plus ici</h2>
     <p>Les frênes sont très touchés par la chalarose, un champignon qui fait sécher les branches du haut, puis tout l'arbre. Un frêne aux trois quarts sec devient cassant et dangereux, surtout au bord d'un chemin ou d'une maison.</p>
     <p>Vers les marais de l'estuaire, les peupliers et les saules poussent vite mais cassent facilement. Dans le bocage, ce sont parfois de vieux chênes creux ou couchés par une tempête.</p>
